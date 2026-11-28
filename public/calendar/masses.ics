@@ -1,0 +1,79 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Maryann Buonaspina Memorial//Memorial Masses//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Memorial Masses for Maryann Buonaspina
+BEGIN:VTIMEZONE
+TZID:America/New_York
+BEGIN:DAYLIGHT
+TZOFFSETFROM:-0500
+TZOFFSETTO:-0400
+TZNAME:EDT
+DTSTART:19700308T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:-0400
+TZOFFSETTO:-0500
+TZNAME:EST
+DTSTART:19701101T020000
+RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:mass-2026-12-05-oll@maryann-buonaspina-memorial
+DTSTAMP:20261125T023116Z
+DTSTART;TZID=America/New_York:20261205T083000
+SUMMARY:Memorial Mass for Maryann Buonaspina
+LOCATION:Our Lady of Lourdes Church\, 455 Hunter Avenue\, West Islip\, NY
+  11795
+DESCRIPTION:For the repose of the soul of Maryann Buonaspina
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:mass-2026-12-12-oll@maryann-buonaspina-memorial
+DTSTAMP:20261125T023116Z
+DTSTART;TZID=America/New_York:20261212T083000
+SUMMARY:Memorial Mass for Maryann Buonaspina
+LOCATION:Our Lady of Lourdes Church\, 455 Hunter Avenue\, West Islip\, NY
+  11795
+DESCRIPTION:For the repose of the soul of Maryann Buonaspina
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:mass-2027-01-03-oll@maryann-buonaspina-memorial
+DTSTAMP:20261125T023116Z
+DTSTART;TZID=America/New_York:20270103T180000
+SUMMARY:Memorial Mass for Maryann Buonaspina
+LOCATION:Our Lady of Lourdes Church\, 455 Hunter Avenue\, West Islip\, NY
+  11795
+DESCRIPTION:For the repose of the soul of Maryann Buonaspina
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:mass-2027-01-31-oll@maryann-buonaspina-memorial
+DTSTAMP:20261125T023116Z
+DTSTART;TZID=America/New_York:20270131T123000
+SUMMARY:Memorial Mass for Maryann Buonaspina
+LOCATION:Our Lady of Lourdes Church\, 455 Hunter Avenue\, West Islip\, NY
+  11795
+DESCRIPTION:For the repose of the soul of Maryann Buonaspina
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:mass-2027-02-14-oll@maryann-buonaspina-memorial
+DTSTAMP:20261125T023116Z
+DTSTART;TZID=America/New_York:20270214T123000
+SUMMARY:Memorial Mass for Maryann Buonaspina
+LOCATION:Our Lady of Lourdes Church\, 455 Hunter Avenue\, West Islip\, NY
+  11795
+DESCRIPTION:For the repose of the soul of Maryann Buonaspina
+STATUS:CONFIRMED
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

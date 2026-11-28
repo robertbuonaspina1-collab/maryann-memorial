@@ -1,0 +1,130 @@
+{
+ "events": [
+  {
+   "id": "mass-2026-11-21-rome",
+   "date": "2026-11-21",
+   "time": "16:00",
+   "church": "Chapel of the Sacred Heart of Jesus, Casa Santa Maria",
+   "address": "Rome, Italy",
+   "tz": "Europe/Rome",
+   "intention": "For the repose of the soul of Maryann Buonaspina",
+   "status": "celebrated",
+   "note": ""
+  },
+  {
+   "church": "Our Lady of Lourdes Church",
+   "address": "455 Hunter Avenue, West Islip, NY 11795",
+   "tz": "America/New_York",
+   "map": "https://www.google.com/maps/search/?api=1&query=Our+Lady+of+Lourdes+Church+455+Hunter+Avenue+West+Islip+NY+11795",
+   "id": "mass-2026-12-05-oll",
+   "date": "2026-12-05",
+   "time": "08:30",
+   "intention": "For the repose of the soul of Maryann Buonaspina",
+   "status": "confirmed",
+   "note": ""
+  },
+  {
+   "church": "Our Lady of Lourdes Church",
+   "address": "455 Hunter Avenue, West Islip, NY 11795",
+   "tz": "America/New_York",
+   "map": "https://www.google.com/maps/search/?api=1&query=Our+Lady+of+Lourdes+Church+455+Hunter+Avenue+West+Islip+NY+11795",
+   "id": "mass-2026-12-12-oll",
+   "date": "2026-12-12",
+   "time": "08:30",
+   "intention": "For the repose of the soul of Maryann Buonaspina",
+   "status": "confirmed",
+   "note": ""
+  },
+  {
+   "church": "Our Lady of Lourdes Church",
+   "address": "455 Hunter Avenue, West Islip, NY 11795",
+   "tz": "America/New_York",
+   "map": "https://www.google.com/maps/search/?api=1&query=Our+Lady+of+Lourdes+Church+455+Hunter+Avenue+West+Islip+NY+11795",
+   "id": "mass-2027-01-03-oll-0800",
+   "date": "2027-01-03",
+   "time": "08:00",
+   "intention": "For the repose of the soul of Maryann Buonaspina",
+   "status": "confirmed",
+   "note": ""
+  },
+  {
+   "church": "Our Lady of Lourdes Church",
+   "address": "455 Hunter Avenue, West Islip, NY 11795",
+   "tz": "America/New_York",
+   "map": "https://www.google.com/maps/search/?api=1&query=Our+Lady+of+Lourdes+Church+455+Hunter+Avenue+West+Islip+NY+11795",
+   "id": "mass-2027-01-03-oll",
+   "date": "2027-01-03",
+   "time": "18:00",
+   "intention": "For the repose of the soul of Maryann Buonaspina",
+   "status": "confirmed",
+   "note": ""
+  },
+  {
+   "church": "Our Lady of Lourdes Church",
+   "address": "455 Hunter Avenue, West Islip, NY 11795",
+   "tz": "America/New_York",
+   "map": "https://www.google.com/maps/search/?api=1&query=Our+Lady+of+Lourdes+Church+455+Hunter+Avenue+West+Islip+NY+11795",
+   "id": "mass-2027-01-31-oll",
+   "date": "2027-01-31",
+   "time": "12:30",
+   "intention": "For the repose of the soul of Maryann Buonaspina",
+   "status": "confirmed",
+   "note": ""
+  },
+  {
+   "church": "Our Lady of Lourdes Church",
+   "address": "455 Hunter Avenue, West Islip, NY 11795",
+   "tz": "America/New_York",
+   "map": "https://www.google.com/maps/search/?api=1&query=Our+Lady+of+Lourdes+Church+455+Hunter+Avenue+West+Islip+NY+11795",
+   "id": "mass-2027-02-14-oll",
+   "date": "2027-02-14",
+   "time": "12:30",
+   "intention": "For the repose of the soul of Maryann Buonaspina",
+   "status": "confirmed",
+   "note": ""
+  },
+  {
+   "church": "Our Lady of Lourdes Church",
+   "address": "455 Hunter Avenue, West Islip, NY 11795",
+   "tz": "America/New_York",
+   "map": "https://www.google.com/maps/search/?api=1&query=Our+Lady+of+Lourdes+Church+455+Hunter+Avenue+West+Islip+NY+11795",
+   "id": "mass-2027-03-21-oll",
+   "date": "2027-03-21",
+   "time": "11:00",
+   "intention": "For the repose of the soul of Maryann Buonaspina",
+   "status": "confirmed",
+   "note": ""
+  },
+  {
+   "church": "Our Lady of Lourdes Church",
+   "address": "455 Hunter Avenue, West Islip, NY 11795",
+   "tz": "America/New_York",
+   "map": "https://www.google.com/maps/search/?api=1&query=Our+Lady+of+Lourdes+Church+455+Hunter+Avenue+West+Islip+NY+11795",
+   "id": "mass-2027-09-26-oll",
+   "date": "2027-09-26",
+   "time": "09:30",
+   "intention": "For the repose of the soul of Maryann Buonaspina",
+   "status": "confirmed",
+   "note": ""
+  }
+ ],
+ "remembrances": [
+  {
+   "title": "Sixty Gregorian Masses",
+   "dates": "March 1–30, 2027",
+   "text": "Two sets of thirty consecutive daily Gregorian Masses, sixty Masses in all, will be offered for Maryann over the same thirty days in March, one set through the Marians of the Immaculate Conception. These are a spiritual remembrance; no place or time for attending has been given."
+  },
+  {
+   "title": "Perpetual and yearly enrollments",
+   "dates": "",
+   "text": "Friends and family have enrolled Maryann in the daily Masses and prayers of several religious communities, including the Sacred Heart Spiritual Society, the Franciscan Friars of the Atonement, the Salvatorian Fathers and Brothers, the Salesian Missions' Sacred Heart Association, the Marianist Spiritual Alliance, the Association of Marian Helpers, the World Apostolate of Fatima and the Franciscan Mission Associates' St. Anthony Mission League."
+  }
+ ],
+ "series": [
+  {
+   "from": "2027-03-01",
+   "to": "2027-03-30",
+   "label": "Gregorian Masses"
+  }
+ ]
+}

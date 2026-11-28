@@ -216,7 +216,7 @@ footer a{color:#fff}
 .mem .src a{color:inherit}
 
 /* a long film in several parts, shown full width */
-.vcard.feature{grid-column:1/-1;max-width:880px}
+.vcard.feature{grid-column:1/-1;max-width:none}
 .vcard.feature .stage{aspect-ratio:16/9}
 .vcard .parts{display:flex;gap:8px;flex-wrap:wrap;margin:.35rem 0 .1rem}
 

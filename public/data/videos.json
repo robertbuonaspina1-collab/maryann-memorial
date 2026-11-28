@@ -21,7 +21,7 @@
   "dateText": "October 13, 2015",
   "duration": "0:55",
   "source": "Family phone video",
-  "story": "A minute at the grand piano in the music room.",
+  "story": "Recording a piece for a friend at the grand piano in the music room, while Anthony made funny faces at her. He knew exactly how to look at her to make her crack up, and he often did.",
   "status": "published",
   "captions": "none",
   "audio": "MB-HV-2015-10-13",
@@ -306,12 +306,13 @@
   "date": "2024-03-31",
   "precision": "day",
   "dateText": "Easter Sunday, March 31, 2024",
-  "duration": "0:26",
+  "duration": "3:52",
   "source": "Family phone video",
   "story": "At the keyboard on Easter Sunday, playing “I Know That My Redeemer Lives” with her daughter AnnMarie on violin and Justin Scheidling on percussion.",
   "status": "published",
   "captions": "none",
-  "group": "Making music with her family"
+  "group": "Making music with her family",
+  "src": "/files/ee6e8504e0727aab54b9364f0116706f.mp4"
  },
  {
   "id": "guitars-in-the-kitchen",

@@ -6,13 +6,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jazzwaltz · Maryann Buonaspina</title>
 <meta name="description" content="By Maryann D’Amato. A flute tune in 3/4 with chord symbols, in her hand and titled “Jazzwaltz.” The chords are those of the standard “There Will Never Be Another You”; the melody is a different one.">
-<link rel="canonical" href="https://maryannbuonaspina.com/music/jazzwaltz">
+<link rel="canonical" href="https://maryannbuonaspina.com/music/jazzwaltz/">
 <meta property="og:title" content="Jazzwaltz · Maryann Buonaspina">
 <meta property="og:site_name" content="Remembering Maryann Buonaspina">
 <meta property="og:type" content="music.song">
-<meta property="og:url" content="https://maryannbuonaspina.com/music/jazzwaltz">
-<meta property="og:image" content="https://maryannbuonaspina.com/files/c01a8fea43bd88f52508c345a62db253.jpg">
-<meta property="og:image:alt" content="Score page: Jazzwaltz">
+<meta property="og:url" content="https://maryannbuonaspina.com/music/jazzwaltz/">
+<meta property="og:image" content="https://maryannbuonaspina.com/img/cards/music-jazzwaltz.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Jazzwaltz, by Maryann Buonaspina">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:description" content="By Maryann D’Amato. A flute tune in 3/4 with chord symbols, in her hand and titled “Jazzwaltz.” The chords are those of the standard “There Will Never Be Another You”; the melody is a different one.">
 
@@ -174,7 +176,7 @@
           <button role="tab" type="button" class="archtab" data-tab="teach-programs" id="tab-programs">Concerts, shows and Masses<span class="n" data-n="progCount"></span></button>
           <button role="tab" type="button" class="archtab" data-tab="teach-plans" id="tab-plans">Lesson plan songs<span class="n" data-n="planCount"></span></button>
           <button role="tab" type="button" class="archtab" data-tab="teach-resources" id="tab-res">Books, recordings and films<span class="n" data-n="teachRes"></span></button>
-          <button role="tab" type="button" class="archtab" data-tab="teach-published" id="tab-pub">Music by others she taught<span class="n" data-n="teachPub"></span></button>
+          <button role="tab" type="button" class="archtab" data-tab="teach-published" id="tab-pub">Music by others she taught<span class="n" data-n="repCount"></span></button>
         </div>
         <div class="archopts small"><label><input type="checkbox" id="archCompact"><span>Compact list</span></label><label><input type="checkbox" id="archTall"><span>Taller box</span></label></div>
       </div>
@@ -238,8 +240,20 @@
         </div>
         <div class="archpanel" role="tabpanel" id="teach-published" aria-labelledby="tab-pub" hidden>
 
-    <p class="muted measure" id="teachPubIntro"></p>
+    <p class="measure" id="teachPubIntro"></p>
+    <h3 class="wsub" style="margin-top:18px" id="teachPubHl">With recordings and videos</h3>
     <ul class="songbook pub" id="teachPub"></ul>
+    <h3 class="wsub" style="margin-top:26px" id="repHead">Everything she taught, sang and played</h3>
+    <div class="wtool" style="margin:10px 0 6px"><div class="row" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+      <input type="search" id="repQ" class="wsearch" placeholder="Search for a song, composer, arranger, school or year" aria-label="Search the music she taught">
+      <select id="repWhere" class="libsel" aria-label="Where it turns up"></select>
+      <select id="repSch" class="libsel" aria-label="School or parish"></select>
+      <select id="repSort" class="libsel" aria-label="Sort"></select>
+      <label class="small" style="display:inline-flex;gap:6px;align-items:center"><input type="checkbox" id="repMT"> <span id="repMTL">Musical theatre</span></label>
+    </div></div>
+    <p class="small muted" style="margin:6px 0 10px"><span id="repCount" aria-live="polite"></span> · <a href="#" id="repCsv">Download this list (CSV)</a></p>
+    <ol class="liblist" id="repList"></ol>
+    <p style="margin:12px 0 0"><button type="button" class="btn quiet sm" id="repMore" hidden>Show more</button></p>
         </div>
       </div>
     </section>
@@ -470,6 +484,6 @@
 <script>window.MEMORIAL_CONFIG={"api": "/api", "turnstileSiteKey": "0x4AAAAAAGXpEk4ssn1Dcpyo", "backend": "site", "remoteEndpoint": "", "showReviewItems": false, "desk": false};</script>
 <script src="js/ics.js?v=79c838b2df"></script>
 <script src="js/store.js?v=2e6ab93f39"></script>
-<script src="js/app.js?v=87889dd0dd"></script>
+<script src="js/app.js?v=ddd0c7d0de"></script>
 </body>
 </html>

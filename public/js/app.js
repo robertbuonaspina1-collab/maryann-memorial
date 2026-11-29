@@ -120,8 +120,11 @@
   var PAGES = ['home', 'her-life', 'her-music', 'her-teaching', 'her-favorites', 'videos', 'piano-recordings', 'through-the-years', 'her-recipe', 'memories', 'husbands-tribute', 'funeral', 'masses', 'family-desk', 'piece'];
   var SITE_URL = 'https://maryannbuonaspina.com', DOC_TITLE = document.title;
   var ALIAS = { 'share-a-memory': 'memories', 'add-a-mass': 'masses', 'watch-and-listen': 'videos', 'recipe': 'her-recipe', 'eggplant-parmigiana': 'her-recipe', 'recipes': 'her-recipe', 'gingerbread-cookies': 'her-recipe', 'aunt-angel-pumpkin-cake': 'her-recipe' };
+  // On the website each page has its own address (/funeral/, /music/psalm-116/) so a shared link previews that page; the artifact keeps #hash addresses.
+  var ONSITE = /(^|\.)maryannbuonaspina\.com$|\.pages\.dev$/.test(location.hostname) && !/^\/desk(\/|$)/.test(location.pathname);
+  function pathPage() { var m = /^\/([a-z0-9-]+)\/?$/.exec(location.pathname); return m && PAGES.indexOf(m[1]) >= 0 && m[1] !== 'piece' && m[1] !== 'family-desk' ? m[1] : ''; }
   function route() {
-    var h = (location.hash || '#home').replace(/^#/, '') || 'home';
+    var h = (location.hash ? location.hash.replace(/^#/, '') : (ONSITE ? pathPage() : '')) || 'home';
     var page = PAGES.indexOf(h) >= 0 ? h : (ALIAS[h] || null), target = null;
     var pm = /^music\/([a-z0-9-]+)\/?$/.exec(h) || (!location.hash && /\/music\/([a-z0-9-]+)\/?$/.exec(location.pathname));   // one piece: #music/<id>, or /music/<id> on the website
     if (pm) { page = 'piece'; if (window.__piece && !window.__piece(pm[1])) page = 'her-music'; }
@@ -138,6 +141,23 @@
       if (fold) fold.open = true;
     }
     if (target) setTimeout(function () { target.scrollIntoView({ block: 'start' }); }, 30); else window.scrollTo(0, 0);
+    var known = h === 'home' || PAGES.indexOf(h) >= 0 || ALIAS[h] || target || page === 'piece';
+    if (ONSITE && known && history.replaceState && page !== 'family-desk') {
+      var path = page === 'home' ? '/' : page === 'piece' ? '/music/' + pm[1] + '/' : '/' + page + '/';
+      var keep = location.hash && target && target.id !== page ? location.hash : '';
+      if (location.pathname + location.hash !== path + keep) { try { history.replaceState(null, '', path + keep); } catch (e) { } }
+    }
+  }
+  if (ONSITE) {
+    // links inside the page are written as #name; on a page whose address is /funeral/ they would otherwise reload the site
+    document.addEventListener('click', function (e) {
+      if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      var a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a || a.target) return;
+      var h = a.getAttribute('href'); if (h.length < 2) return;
+      e.preventDefault(); if (location.hash === h) route(); else location.hash = h;
+    });
+    window.addEventListener('popstate', function () { if (!location.hash) route(); });
+    document.querySelectorAll('nav.main a[data-nav]').forEach(function (a) { var n = a.getAttribute('data-nav'); a.addEventListener('contextmenu', function () { a.setAttribute('href', n === 'home' ? '/' : '/' + n + '/'); }); a.addEventListener('mouseleave', function () { a.setAttribute('href', '#' + n); }); });
   }
   function stopMedia(page) { document.querySelectorAll('video,audio').forEach(function (m) { var sec = m.closest('.page'); if (sec && sec.id !== page && !m.paused) m.pause(); }); }
   window.addEventListener('hashchange', route);
@@ -351,7 +371,7 @@
       document.title = wk.title + ' · Maryann Buonaspina';
       if (host._id === id) return true;
       host._id = id;
-      var url = SITE_URL + '/music/' + wk.id;
+      var url = SITE_URL + '/music/' + wk.id + '/';
       var copied = el('span', { class: 'small muted', role: 'status' });
       var share = el('div', { class: 'card piece-share' }, [el('h2', { text: 'Share this piece' }),
         el('p', { class: 'small muted', style: 'margin:.3rem 0 .6rem', text: 'This page has its own address, so you can send it to a colleague or a friend.' }),
@@ -534,10 +554,60 @@
         el('div', { class: 'small muted' }, [document.createTextNode(x.where + (x.href ? ' ' : '')), x.href ? el('a', { href: x.href, text: x.link }) : null])]));
     });
     $('teachAsk').textContent = T.ask;
-    renderTeachLibrary(T);
+    renderTeachLibrary(T); renderRepertoire(T);
     if (T.ownHand) { $('handIntro').textContent = T.ownHand.intro; $('handCap').textContent = T.ownHand.caption; T.ownHand.files.forEach(function (f) { $('handFiles').appendChild(dlLink('Download: ' + f.label + ' (' + f.detail + ')', f.file, 'btn quiet sm', f.name)); }); }
   }
   var AM_REC = {"738": "https://music.apple.com/us/album/bobby-sherman/95109423", "739": "https://music.apple.com/us/album/with-love-bobby-the-scrapbook-album/1602578007", "740": "https://music.apple.com/us/album/tapestry/747087657", "745": "https://music.apple.com/us/album/just-like-a-woman/355036180?i=355036309", "746": "https://music.apple.com/us/album/mecca-for-moderns/1576786095", "747": "https://music.apple.com/us/album/the-art-of-tea/484683051", "748": "https://music.apple.com/us/album/my-fair-lady-original-london-cast-recording/158475736", "750": "https://music.apple.com/us/album/partridge-family-album/254817602", "751": "https://music.apple.com/us/album/pippin-original-broadway-cast-recording-bonus-tracks/1440856770", "752": "https://music.apple.com/us/album/summer-magic-player-piano-sing-along/1443590451", "753": "https://music.apple.com/us/album/summer-magic-player-piano-sing-along/1443590451"};
+  function renderRepertoire(TT) {
+    var urls = [TT.repertoireUrl, 'data/teaching-repertoire.json'].filter(Boolean);
+    (function get(i) { return fetch(urls[i]).then(function (r) { if (!r.ok) throw 0; return r.json(); }).catch(function (e) { if (i + 1 < urls.length) return get(i + 1); throw e; }); })(0).then(function (D) {
+      var R = D.items; $('teachPubIntro').textContent = T(TT.published.intro);
+      ['teachPubHl', 'repHead', 'repMTL', 'repCsv', 'repMore'].forEach(function (id) { $(id).textContent = T($(id).textContent); }); $('repQ').placeholder = T($('repQ').placeholder);
+      function schoolOf(v) { return v.replace(/\s+\d{4}(–\d{2,4})?$/, ''); }
+      var schools = {};
+      R.forEach(function (x) { (x.cc || []).concat(x.ms || []).forEach(function (v) { schools[schoolOf(v)] = 1; }); x._s = (x.cc || []).concat(x.ms || []).map(schoolOf);
+        x._k = [x.t, x.c, x.v, (x.cc || []).join(' '), (x.ms || []).join(' '), (x.f || []).join(' '), (x.mo || []).join(' '), x.y].join(' ').toLowerCase(); });
+      var W = $('repWhere'); [['', 'Anywhere in her files'], ['c', 'In her concerts and shows'], ['m', 'At Mass'], ['l', 'Her copy is in the teaching library'], ['p', 'In her lesson plan folders']].forEach(function (o) { W.appendChild(el('option', { value: o[0], text: T(o[1]) })); });
+      var S = $('repSch'); S.appendChild(el('option', { value: '', text: T('Every school and parish') }));
+      Object.keys(schools).filter(function (v) { return v !== 'place not named'; }).sort().forEach(function (v) { S.appendChild(el('option', { value: v, text: T(v) })); });
+      [['n', 'Most programmed first'], ['t', 'Sort by title'], ['c', 'Sort by composer']].forEach(function (o) { $('repSort').appendChild(el('option', { value: o[0], text: T(o[1]) })); });
+      var TAG = { c: 'Concert', m: 'Mass', l: 'Her copy', p: 'Lesson plans', t: 'Musical theatre' };
+      function row(label, val) { return val ? el('p', null, [el('strong', { text: T(label) + ': ' }), document.createTextNode(val)]) : null; }
+      function sch(list) { return (list || []).map(function (v) { var s = schoolOf(v); return T(s) + v.slice(s.length); }).join('; '); }
+      function item(x) {
+        var meta = [x.c, x.v, x.n ? T(x.n === 1 ? '1 program' : '{0} programs').replace('{0}', x.n) + (x.y ? ', ' + x.y : '') : ''].filter(Boolean).join(' · ');
+        var sum = el('summary', null, [el('span', { class: 'lt', text: x.t })].concat(x.k.map(function (k) { return el('span', { class: 'ltag', text: T(TAG[k]) }); }), [el('span', { class: 'lm', text: meta })]));
+        var d = el('details', null, [sum]);
+        d.addEventListener('toggle', function () {
+          if (!d.open || d._done) return; d._done = 1;
+          d.appendChild(el('div', { class: 'ld' }, [row('In her concerts and shows', sch(x.cc)), row('At Mass', sch(x.ms)),
+            x.l ? row('In her teaching library', T('Her copy is catalogued there; search the Teaching library tab for the title.')) : null,
+            row('In her lesson plan folders', (x.f || []).join('; ')), row('Months she filed it under', (x.mo || []).map(T).join(', '))]));
+        });
+        return el('li', null, [d]);
+      }
+      var shown = 60, cur = [];
+      function key(v) { return String(v || '').replace(/^["“'(\[¡¿]+/, '').replace(/^(the|a|an) /i, ''); }
+      function draw() {
+        var q = $('repQ').value.trim().toLowerCase().split(/\s+/).filter(Boolean), w = $('repWhere').value, s = $('repSch').value, mt = $('repMT').checked, k = $('repSort').value;
+        cur = R.filter(function (x) { return (!w || x.k.indexOf(w) >= 0) && (!s || x._s.indexOf(s) >= 0) && (!mt || x.k.indexOf('t') >= 0) && q.every(function (t) { return x._k.indexOf(t) >= 0; }); });
+        cur.sort(k === 'n' ? function (a, b) { return b.n - a.n || key(a.t).localeCompare(key(b.t)); } : function (a, b) { var A = key(a[k]), B = key(b[k]); if (!A !== !B) return A ? -1 : 1; return A.localeCompare(B) || key(a.t).localeCompare(key(b.t)); });
+        var ol = $('repList'); ol.textContent = ''; cur.slice(0, shown).forEach(function (x) { ol.appendChild(item(x)); });
+        $('repCount').textContent = T('Showing {0} of {1} pieces').replace('{0}', Math.min(shown, cur.length)).replace('{1}', cur.length);
+        $('repMore').hidden = cur.length <= shown;
+      }
+      ['repQ', 'repWhere', 'repSch', 'repSort', 'repMT'].forEach(function (id) { $(id).addEventListener(id === 'repQ' ? 'input' : 'change', function () { shown = 60; draw(); }); });
+      $('repMore').addEventListener('click', function () { shown += 120; draw(); });
+      $('repCsv').addEventListener('click', function (ev) {
+        ev.preventDefault();
+        var cols = [['t', 'Title'], ['c', 'Composer, arranger or source'], ['v', 'Voicing'], ['n', 'Programs'], ['y', 'Years'], ['cc', 'Concerts and shows'], ['ms', 'Masses'], ['l', 'In her teaching library'], ['f', 'Lesson plan folders'], ['mo', 'Months']];
+        var esc = function (v) { v = Array.isArray(v) ? v.join('; ') : String(v == null ? '' : v); if (/^[=+\-@]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; };
+        var csv = '﻿' + cols.map(function (c) { return esc(c[1]); }).join(',') + '\r\n' + cur.map(function (x) { return cols.map(function (c) { return esc(c[0] === 'l' ? (x.l ? 'yes' : '') : x[c[0]]); }).join(','); }).join('\r\n');
+        var a = el('a', { href: URL.createObjectURL(new Blob([csv], { type: 'text/csv' })), download: 'maryann-buonaspina-music-she-taught.csv' }); document.body.appendChild(a); a.click(); a.remove();
+      });
+      draw();
+    }).catch(function () { $('repCount').textContent = T('The list could not be loaded just now. Please try again.'); });
+  }
   function renderTeachLibrary(TT) {
     var urls = [TT.libraryUrl, 'data/teaching-library.json'].filter(Boolean);
     (function get(i) { return fetch(urls[i]).then(function (r) { if (!r.ok) throw 0; return r.json(); }).catch(function (e) { if (i + 1 < urls.length) return get(i + 1); throw e; }); })(0).then(function (L) {
@@ -959,14 +1029,14 @@
     }
     function counts() { box.querySelectorAll('.archtab .n').forEach(function (n) { var v = total(n.getAttribute('data-n')); n.textContent = v; }); }
     var mo = new MutationObserver(counts);
-    ['teachOwn', 'libCount', 'progCount', 'planCount', 'teachRes', 'teachPub'].forEach(function (id) { var e = $(id); if (e) mo.observe(e, { childList: true, subtree: true, characterData: true, attributes: id.indexOf('teach') === 0 }); });
+    ['teachOwn', 'libCount', 'progCount', 'planCount', 'teachRes', 'repCount'].forEach(function (id) { var e = $(id); if (e) mo.observe(e, { childList: true, subtree: true, characterData: true, attributes: id.indexOf('teach') === 0 }); });
     counts();
     // one search for all five collections
     var qt = null;
     $('archQ').addEventListener('input', function () {
       window.clearTimeout(qt); qt = window.setTimeout(function () {
         var v = $('archQ').value;
-        ['libQ', 'progQ', 'planQ'].forEach(function (id) { var e = $(id); if (e && e.value !== v) { e.value = v; e.dispatchEvent(new Event('input')); } });
+        ['libQ', 'progQ', 'planQ', 'repQ'].forEach(function (id) { var e = $(id); if (e && e.value !== v) { e.value = v; e.dispatchEvent(new Event('input')); } });
         var words = v.trim().toLowerCase().split(/\s+/).filter(Boolean);
         ['teachOwn', 'teachRes', 'teachPub'].forEach(function (id) { Array.prototype.forEach.call(($(id) || { children: [] }).children, function (li) { var t = li.textContent.toLowerCase(); li.hidden = !words.every(function (w) { return t.indexOf(w) >= 0; }); }); });
         counts();

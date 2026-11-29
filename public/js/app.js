@@ -373,37 +373,15 @@
     return el('article', { class: 'vcard' + (v.feature ? ' feature' : '') }, [stage, meta]);
   }
   function renderVideos() {
-    var host = $('vgrid'), vids = DATA.videos.filter(showReview), groups = [];
+    var host = $('vgrid'), vids = DATA.videos.filter(showReview), groups = [], by = {};
+    function when(v) { var d = String(v.date || ''); return d ? (d.length === 4 ? d + '-00' : d) : '0000'; }   // newest first; a year alone after that year's dated videos; undated last
+    vids.forEach(function (v) { var k = v.feature ? '' : (v.group || 'More videos'); if (!by[k]) { by[k] = []; groups.push(k); } by[k].push(v); });
     host.className = '';
-    function slug(k) { return 'videos-' + k.toLowerCase().replace(/[^a-z0-9]+/g, '-'); }
-    function when(v) { var d = String(v.date || ''); return d ? (d.length === 4 ? d + '-00' : d) : '0000'; }   // newest first; a year alone sorts after that year's dated videos; undated last
-    var feat = vids.filter(function (v) { return v.feature; }), rest = vids.filter(function (v) { return !v.feature; });
-    rest.forEach(function (v) { v._g = v.group || 'More videos'; if (groups.indexOf(v._g) < 0) groups.push(v._g); });
-    rest.sort(function (a, b) { return when(a) > when(b) ? -1 : when(a) < when(b) ? 1 : 0; });
-    if (feat.length) { var fg = el('div', { class: 'vgrid' }); feat.forEach(function (v) { fg.appendChild(videoCard(v)); }); host.appendChild(fg); }
-    var st = { g: 'all' };
-    var chips = el('ul', { class: 'chips', style: 'margin:26px 0 0', 'aria-label': 'Show one kind of video' });
-    [['all', 'All videos']].concat(groups.map(function (g) { return [g, g]; })).forEach(function (x, i) {
-      chips.appendChild(el('li', null, [el('button', { class: 'chip', type: 'button', id: i ? slug(x[0]) : null, 'aria-pressed': i ? 'false' : 'true', text: x[1], onclick: function () { pick(x[0]); } })]));
+    groups.forEach(function (k, gi) {
+      if (k) { host.appendChild(el('h2', { text: k, id: 'videos-' + k.toLowerCase().replace(/[^a-z0-9]+/g, '-'), style: 'margin-top:' + (gi ? '34px' : '0') })); host.appendChild(el('hr', { class: 'rule' })); }
+      by[k].sort(function (a, b) { return when(a) > when(b) ? -1 : when(a) < when(b) ? 1 : 0; });
+      var g = el('div', { class: 'vgrid' }); by[k].forEach(function (v) { g.appendChild(videoCard(v)); }); host.appendChild(g);
     });
-    var count = el('p', { class: 'small muted', role: 'status', style: 'margin:.4rem 0 0' });
-    var list = el('div');
-    host.appendChild(chips); host.appendChild(count); host.appendChild(list);
-    var cards = rest.map(function (v) { return { v: v, el: videoCard(v) }; });
-    function pick(g) { st.g = g; chips.querySelectorAll('.chip').forEach(function (c) { c.setAttribute('aria-pressed', (c.id ? c.id === slug(g) : g === 'all') ? 'true' : 'false'); }); draw(); }
-    function draw() {
-      list.replaceChildren(); var lastY = null, grid = null, n = 0;
-      cards.forEach(function (o) {
-        if (st.g !== 'all' && o.v._g !== st.g) return; n++;
-        var y = o.v.date ? String(o.v.date).slice(0, 4) : T('Date not yet known');
-        if (y !== lastY) { list.appendChild(el('h2', { text: y, style: 'margin-top:30px' })); list.appendChild(el('hr', { class: 'rule' })); grid = el('div', { class: 'vgrid' }); list.appendChild(grid); lastY = y; }
-        grid.appendChild(o.el);
-      });
-      count.textContent = T('{0} videos, newest first').replace('{0}', n);
-    }
-    draw();
-    function fromHash() { var h = location.hash.slice(1); groups.forEach(function (g) { if (slug(g) === h) pick(g); }); }
-    window.addEventListener('hashchange', fromHash); fromHash();
   }
   function renderRecordings() {
     $('recNote').textContent = DATA.recordings.note;

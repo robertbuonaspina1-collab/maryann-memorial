@@ -13,8 +13,8 @@ binding = "UPLOADS"
 id = "4f38c8ca5efd43c681b30b1a9220d6ad"
 
 [vars]
-# Family desk sign-in (Cloudflare Access). Filled in once Access is set up.
-ACCESS_TEAM_DOMAIN = ""
-ACCESS_AUD = ""
-ADMIN_EMAILS = ""
+# Family desk sign-in (Cloudflare Access).
+ACCESS_TEAM_DOMAIN = "red-wave-302b.cloudflareaccess.com"
+ACCESS_AUD = "816ad897f34be7bfbdb7b5794da506c37702c70474ebdd3137b308ddbc0e9e8d"
+# ADMIN_EMAILS is set as an encrypted secret in the Cloudflare dashboard.
 # TURNSTILE_SECRET is a secret: set it in the Cloudflare dashboard, never in this file.

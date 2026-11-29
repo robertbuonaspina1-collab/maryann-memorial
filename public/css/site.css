@@ -373,3 +373,11 @@ nav.main a{padding:.72rem .5rem;font-size:.94rem}
 .piece-url { margin: 0; word-break: break-all; font-size: .95rem; }
 .piece-more { columns: 2 16rem; margin: 0; padding-left: 1.2rem; }
 .piece-more li { margin: .2rem 0; break-inside: avoid; }
+
+/* her singer in the masthead */
+.mast a.name{display:inline-flex;align-items:center;gap:12px}
+.mast .wrap{align-items:center}
+.mast-art{height:52px;width:auto;flex:none;margin:-6px 0 -4px}
+@media(max-width:520px){.mast-art{height:40px}}
+.footart img{width:120px}
+.kidart{margin:16px auto 28px;width:min(420px,88%)}.kidart img{display:block;width:100%;height:auto}.kidart figcaption{margin-top:6px;text-align:center}

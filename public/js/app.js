@@ -376,10 +376,10 @@
     var host = $('vgrid'), vids = DATA.videos.filter(showReview), groups = [];
     host.className = '';
     function slug(k) { return 'videos-' + k.toLowerCase().replace(/[^a-z0-9]+/g, '-'); }
-    function when(v) { var d = String(v.date || ''); return d ? (d.length === 4 ? d + '-13' : d) : '9999'; }   // a year alone sorts after that year's dated videos; undated last
+    function when(v) { var d = String(v.date || ''); return d ? (d.length === 4 ? d + '-00' : d) : '0000'; }   // newest first; a year alone sorts after that year's dated videos; undated last
     var feat = vids.filter(function (v) { return v.feature; }), rest = vids.filter(function (v) { return !v.feature; });
     rest.forEach(function (v) { v._g = v.group || 'More videos'; if (groups.indexOf(v._g) < 0) groups.push(v._g); });
-    rest.sort(function (a, b) { return when(a) < when(b) ? -1 : when(a) > when(b) ? 1 : 0; });
+    rest.sort(function (a, b) { return when(a) > when(b) ? -1 : when(a) < when(b) ? 1 : 0; });
     if (feat.length) { var fg = el('div', { class: 'vgrid' }); feat.forEach(function (v) { fg.appendChild(videoCard(v)); }); host.appendChild(fg); }
     var st = { g: 'all' };
     var chips = el('ul', { class: 'chips', style: 'margin:26px 0 0', 'aria-label': 'Show one kind of video' });
@@ -399,7 +399,7 @@
         if (y !== lastY) { list.appendChild(el('h2', { text: y, style: 'margin-top:30px' })); list.appendChild(el('hr', { class: 'rule' })); grid = el('div', { class: 'vgrid' }); list.appendChild(grid); lastY = y; }
         grid.appendChild(o.el);
       });
-      count.textContent = T('{0} videos, oldest first').replace('{0}', n);
+      count.textContent = T('{0} videos, newest first').replace('{0}', n);
     }
     draw();
     function fromHash() { var h = location.hash.slice(1); groups.forEach(function (g) { if (slug(g) === h) pick(g); }); }

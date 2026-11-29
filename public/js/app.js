@@ -180,7 +180,7 @@
   /* ---------------- page banners: one photo from her life at the top of each page ---------------- */
   var BANNERS = {
     'her-life': ['family-september-2024', '50% 55%'], 'her-music': ['singalong-2017', '50% 15%'], 'her-teaching': ['st-martins-directing-2000', '50% 45%'],
-    'her-favorites': ['mb2-close-up-1970s', '50% 62%'], 'piano-recordings': ['christmas-piano-2015', '50% 28%'],
+    'her-favorites': ['mb2-close-up-1970s', '50% 75%'], 'piano-recordings': ['christmas-piano-2015', '50% 28%'],
     'memories': ['christmas-2017', '50% 40%'],
     'funeral': ['grand-piano-2023', '50% 62%'], 'masses': ['red-blazer-2000', '50% 28%']
   };

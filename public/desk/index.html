@@ -117,7 +117,7 @@
   <div class="wrap">
     <div class="pagehead"><h1 id="h-teach">Her Teaching</h1><hr class="rule">
       <p class="lede measure" id="teachLede"></p></div>
-    <p class="small" style="margin:0 0 4px">On this page: <a href="#teach-where">Where she taught</a> · <a href="#teach-how">How she taught</a> · <a href="#teach-videos">With her students</a> · <a href="#teach-hand">In her own hand</a> · <a href="#teach-worksheets">Her sight-reading worksheets</a> · <a href="#teach-year">How she planned a year</a> · <a href="#teach-archive">Search her teaching archive</a> (<a href="#teach-library">library</a>, <a href="#teach-programs">concerts and Masses</a>, <a href="#teach-plans">lesson plan songs</a>, <a href="#teach-resources">books, recordings and films</a>, <a href="#teach-published">music by others</a>) · <a href="#teach-records">Her records</a></p>
+    <p class="small" style="margin:0 0 4px">On this page: <a href="#teach-where">Where she taught</a> · <a href="#teach-how">How she taught</a> · <a href="#teach-videos">With her students</a> · <a href="#teach-hand">In her own hand</a> · <a href="#teach-worksheets">Her sight-reading worksheets</a> · <a href="#teach-year">How she planned a year</a> · <a href="#teach-archive">Search her teaching archive</a> (<a href="#teach-own">her own songs and worksheets</a>, <a href="#teach-library">library</a>, <a href="#teach-programs">concerts and Masses</a>, <a href="#teach-plans">lesson plan songs</a>, <a href="#teach-resources">books, recordings and films</a>, <a href="#teach-published">music by others</a>) · <a href="#teach-records">Her records</a></p>
     <h2 id="teach-where" style="margin-top:30px">Where she taught</h2><hr class="rule">
     <ol class="timeline measure" id="teachPlaces"></ol>
     <h2 id="teach-how" style="margin-top:34px">How she taught</h2><hr class="rule">
@@ -145,6 +145,7 @@
         <p class="small muted measure" id="archIntro">Everything catalogued from her shelves, programs and lesson folders, in one place. Search all of it at once, or open one collection and filter it.</p>
         <input type="search" id="archQ" class="wsearch archq" placeholder="Search everything: a song, composer, school, folder or year" aria-label="Search her whole teaching archive">
         <div class="archtabs" role="tablist" aria-label="Collections">
+          <button role="tab" type="button" class="archtab" data-tab="teach-own" id="tab-own">Her own songs and worksheets<span class="n" data-n="teachOwn"></span></button>
           <button role="tab" type="button" class="archtab" data-tab="teach-library" id="tab-library">Teaching library<span class="n" data-n="libCount"></span></button>
           <button role="tab" type="button" class="archtab" data-tab="teach-programs" id="tab-programs">Concerts, shows and Masses<span class="n" data-n="progCount"></span></button>
           <button role="tab" type="button" class="archtab" data-tab="teach-plans" id="tab-plans">Lesson plan songs<span class="n" data-n="planCount"></span></button>
@@ -154,7 +155,12 @@
         <div class="archopts small"><label><input type="checkbox" id="archCompact"><span>Compact list</span></label><label><input type="checkbox" id="archTall"><span>Taller box</span></label></div>
       </div>
       <div class="archbody" id="archBody">
-        <div class="archpanel" role="tabpanel" id="teach-library" aria-labelledby="tab-library">
+        <div class="archpanel" role="tabpanel" id="teach-own" aria-labelledby="tab-own">
+
+    <p class="muted measure" id="teachOwnIntro">The songs she wrote, her own arrangements and her sight-reading worksheets. Free sheet music downloads here; recordings and scores are on the <a href="#her-music">Her Music</a> page.</p>
+    <ul class="songbook pub" id="teachOwn"></ul>
+        </div>
+        <div class="archpanel" role="tabpanel" id="teach-library" aria-labelledby="tab-library" hidden>
 
     <p class="measure" id="libIntro"></p>
     <div class="wtool" style="margin:14px 0 6px"><div class="row" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">

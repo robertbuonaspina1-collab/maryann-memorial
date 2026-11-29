@@ -297,9 +297,9 @@
       return box;
     }
     var cards = W.works.map(function (wk) { return { wk: wk, el: card(wk) }; });
-    var st = { q: '', cat: 'all', sheet: false, sort: 'cat' };
+    var st = { q: '', cat: 'all', sheet: false, sort: 'title' };
     var q = el('input', { type: 'search', class: 'wsearch', placeholder: 'Search her music', 'aria-label': 'Search her music' });
-    var sortSel = el('select', { 'aria-label': 'Sort pieces' }, [['cat', 'Group by kind'], ['title', 'Title A to Z'], ['year', 'By year']].map(function (o) { return el('option', { value: o[0], text: o[1] }); }));
+    var sortSel = el('select', { 'aria-label': 'Sort pieces' }, [['title', 'Title A to Z'], ['year', 'By year'], ['cat', 'Group by kind']].map(function (o) { return el('option', { value: o[0], text: o[1] }); }));
     var chips = el('ul', { class: 'chips', style: 'margin:0', 'aria-label': 'Show one kind of piece' });
     [['all', 'All']].concat(W.categories.map(function (c) { return [c.id, c.title]; })).forEach(function (x, i) {
       chips.appendChild(el('li', null, [el('button', { class: 'chip', type: 'button', 'aria-pressed': i ? 'false' : 'true', text: x[1], onclick: function (e) {
@@ -326,6 +326,13 @@
           var g = shown.filter(function (o) { return o.wk.cat === c.id; }); if (!g.length) return;
           list.appendChild(el('h2', { text: c.title, id: 'music-' + c.id, style: 'margin-top:30px' })); list.appendChild(el('hr', { class: 'rule' }));
           g.forEach(function (o) { list.appendChild(o.el); });
+        });
+      } else if (st.sort === 'year') {
+        var lastY = null;
+        shown.forEach(function (o) {
+          var y = o.wk.yearSort ? String(o.wk.yearSort) : T('Year not known');
+          if (y !== lastY) { list.appendChild(el('h2', { text: y, style: 'margin-top:30px' })); list.appendChild(el('hr', { class: 'rule' })); lastY = y; }
+          list.appendChild(o.el);
         });
       } else shown.forEach(function (o) { list.appendChild(o.el); });
       count.textContent = shown.length === cards.length ? cards.length + ' pieces' : 'Showing ' + shown.length + ' of ' + cards.length + ' pieces';
@@ -875,6 +882,23 @@
         el('ul', { class: 'wslist' }, g.items.map(function (it) { return el('li', null, [dlLink(it.title, it.file, 'wslink', it.name)]); }))]));
     });
   }
+  /* Her own songs (from Her Music) and her worksheets, as the first collection in the teaching archive. */
+  function renderOwnArchive() {
+    var ul = $('teachOwn'), W = DATA.works, WS = (DATA.teaching || {}).worksheets; if (!ul) return;
+    function key(t) { return String(t).replace(/^[^A-Za-z0-9]+/, '').replace(/^(The|A|An) /, '').toLowerCase(); }
+    var rows = [];
+    ((W && W.works) || []).forEach(function (wk) {
+      var links = [el('a', { href: '#work-' + wk.id, text: T('On Her Music') })];
+      (wk.editions || []).forEach(function (d) { if (d.access === 'free' && d.file) links.push(dlLink(T('Sheet music') + ': ' + d.label, d.file, 'wslink', d.name)); });
+      rows.push({ k: key(wk.title), li: el('li', null, [el('span', { class: 't', text: wk.title }), el('div', { class: 'small muted', text: [wk.kind, wk.year].filter(Boolean).join(' · ') }), el('div', { class: 'small', style: 'display:flex;flex-wrap:wrap;gap:4px 12px' }, links)]) });
+    });
+    ((WS && WS.groups) || []).forEach(function (g) {
+      g.items.forEach(function (it) {
+        rows.push({ k: key(it.title), li: el('li', null, [el('span', { class: 't', text: it.title }), el('div', { class: 'small muted', text: T('Sight-reading worksheet') + ' · ' + g.title }), el('div', { class: 'small' }, [dlLink(T('Download the worksheet (PDF)'), it.file, 'wslink', it.name)])]) });
+      });
+    });
+    rows.sort(function (a, b) { return a.k.localeCompare(b.k); }).forEach(function (r) { ul.appendChild(r.li); });
+  }
   /* ---------------- teaching archive box: tabs, one search for everything, compact/tall views ---------------- */
   function setupArchive() {
     var box = $('teach-archive'); if (!box) return;
@@ -888,8 +912,8 @@
       b.addEventListener('click', function () { show(b.getAttribute('data-tab'), true); });
       b.addEventListener('keydown', function (e) { var k = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!k) return; var n = tabs[(i + k + tabs.length) % tabs.length]; n.focus(); n.click(); });
     });
-    var start = 'teach-library'; try { start = localStorage.getItem('archTab') || start; } catch (e) { }
-    show($(start) ? start : 'teach-library');
+    var start = 'teach-own'; try { start = localStorage.getItem('archTab') || start; } catch (e) { }
+    show($(start) ? start : 'teach-own');
     function fromHash() { var h = location.hash.slice(1); var t = h && document.getElementById(h); var p = t && t.closest && t.closest('.archpanel'); if (p) { show(p.id); window.setTimeout(function () { box.scrollIntoView({ block: 'start' }); if (t !== p) t.scrollIntoView({ block: 'nearest' }); }, 60); } }
     window.addEventListener('hashchange', fromHash); fromHash();
     // counts on the tabs: the number of matches in each collection
@@ -900,7 +924,7 @@
     }
     function counts() { box.querySelectorAll('.archtab .n').forEach(function (n) { var v = total(n.getAttribute('data-n')); n.textContent = v; }); }
     var mo = new MutationObserver(counts);
-    ['libCount', 'progCount', 'planCount', 'teachRes', 'teachPub'].forEach(function (id) { var e = $(id); if (e) mo.observe(e, { childList: true, subtree: true, characterData: true, attributes: id.indexOf('teach') === 0 }); });
+    ['teachOwn', 'libCount', 'progCount', 'planCount', 'teachRes', 'teachPub'].forEach(function (id) { var e = $(id); if (e) mo.observe(e, { childList: true, subtree: true, characterData: true, attributes: id.indexOf('teach') === 0 }); });
     counts();
     // one search for all five collections
     var qt = null;
@@ -909,7 +933,7 @@
         var v = $('archQ').value;
         ['libQ', 'progQ', 'planQ'].forEach(function (id) { var e = $(id); if (e && e.value !== v) { e.value = v; e.dispatchEvent(new Event('input')); } });
         var words = v.trim().toLowerCase().split(/\s+/).filter(Boolean);
-        ['teachRes', 'teachPub'].forEach(function (id) { Array.prototype.forEach.call(($(id) || { children: [] }).children, function (li) { var t = li.textContent.toLowerCase(); li.hidden = !words.every(function (w) { return t.indexOf(w) >= 0; }); }); });
+        ['teachOwn', 'teachRes', 'teachPub'].forEach(function (id) { Array.prototype.forEach.call(($(id) || { children: [] }).children, function (li) { var t = li.textContent.toLowerCase(); li.hidden = !words.every(function (w) { return t.indexOf(w) >= 0; }); }); });
         counts();
         var cur = tabs.filter(function (b) { return b.getAttribute('aria-selected') === 'true'; })[0];
         if (words.length && cur && cur.querySelector('.n').textContent === '0') { var best = tabs.filter(function (b) { return +b.querySelector('.n').textContent > 0; })[0]; if (best) show(best.getAttribute('data-tab')); }
@@ -1029,7 +1053,7 @@
     if (LANG !== 'en') [0, 1, 2, 3, 4, 5, 6, 7, 9, 10].forEach(function (i) { translateData(r[i]); });
     DATA.life = r[0]; DATA.photos = r[1]; DATA.videos = r[2]; DATA.recordings = r[3]; DATA.works = r[4]; DATA.funeral = r[5]; DATA.masses = r[6]; DATA.tribute = r[7]; DATA.recipe = r[9]; DATA.teaching = r[10]; DATA.lyrics = r[11] || { songs: {}, tracks: {} };
     DATA.photoById = {}; DATA.photos.forEach(function (p) { p.dateLabel = photoLabel(p); DATA.photoById[p.id] = p; });
-    renderHome(); renderBanners(); renderLife(); renderMusic(); renderVideos(); renderRecordings(); renderGallery(); renderTribute(); renderFuneral(); renderRecipe(); renderTeaching(); renderWorksheets(DATA.teaching || {}); setupArchive(); renderMassStatic();
+    renderHome(); renderBanners(); renderLife(); renderMusic(); renderVideos(); renderRecordings(); renderGallery(); renderTribute(); renderFuneral(); renderRecipe(); renderTeaching(); renderWorksheets(DATA.teaching || {}); renderOwnArchive(); setupArchive(); renderMassStatic();
     MASS.base = DATA.masses.events; mergeMasses();
     Store.watchMasses(function (extra) { MASS.extra = extra; mergeMasses(); });
     var tr = r[8] || { items: [] };

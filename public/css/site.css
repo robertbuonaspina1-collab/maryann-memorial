@@ -381,3 +381,11 @@ nav.main a{padding:.72rem .5rem;font-size:.94rem}
 @media(max-width:520px){.mast-art{height:40px}}
 .footart img{width:120px}
 .kidart{margin:16px auto 28px;width:min(420px,88%)}.kidart img{display:block;width:100%;height:auto}.kidart figcaption{margin-top:6px;text-align:center}
+/* full width: text and blocks use the whole page width (Rob, 29 Nov) */
+.measure{max-width:none}
+.booklet,.funphotos,.songbook,.wsgroups,.recipe.nophoto,.gentle,.lyr{max-width:none}
+@media (min-width:821px){.timeline li{grid-template-columns:9rem 1fr}}
+.bio section{grid-template-columns:minmax(0,1fr) minmax(0,360px)}
+.bio .side figure{max-width:none}
+.wrecs audio{max-width:none}
+@media (max-width:900px){.bio section{grid-template-columns:1fr}}

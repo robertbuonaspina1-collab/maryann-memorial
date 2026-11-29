@@ -258,9 +258,10 @@
         var ul = el('ul', { class: 'wrecs' });
         recs.forEach(function (r) {
           var t = r.t, own = r.c.page === 'her-music';
-          var au = el('audio', { controls: true, preload: 'none', src: t.src || ('media/audio/' + t.id + '.mp3'), 'aria-label': wk.title + ', ' + (t.role || 'recording') });
+          var ov = (wk.recordingOverrides || {})[t.id] || {};   // a version of the recording made for this piece's card only
+          var au = el('audio', { controls: true, preload: 'none', src: ov.src || t.src || ('media/audio/' + t.id + '.mp3'), 'aria-label': wk.title + ', ' + (t.role || 'recording') });
           pauseOthers(au);
-          var lab = [t.role || (own ? '' : 'Sung by Maryann'), own ? 'Her voice memos' : r.c.title, t.duration].filter(Boolean).join(' · ');
+          var lab = [t.role || (own ? '' : 'Sung by Maryann'), own ? 'Her voice memos' : r.c.title, ov.duration || t.duration].filter(Boolean).join(' · ');
           ul.appendChild(el('li', { id: own && !solo ? 'track-' + t.id : null }, [el('div', { class: 'small' }, [el('span', { text: lab }),
             own ? null : el('span', { class: 'muted' }, [document.createTextNode(' · '), el('a', { href: '#track-' + t.id, text: 'in the collection' })])]),
             t.note && t.note.indexOf('see Her Music') < 0 ? el('div', { class: 'small muted', text: t.note }) : null, au,

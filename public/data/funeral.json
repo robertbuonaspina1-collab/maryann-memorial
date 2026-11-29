@@ -17,10 +17,10 @@
   "title": "Interment",
   "date": "2026-11-23",
   "dateText": "Monday, November 23, 2026, 12:00 noon",
-  "place": "St. Charles Cemetery",
+  "place": "St. Charles / Resurrection Cemeteries",
   "town": "Farmingdale, NY 11735",
   "address": "2015 Wellwood Avenue",
-  "lot": "Lot 67",
+  "lot": "Resurrection Cemetery, Section 111, Row Q, Nos. 67 to 73, Plot 1",
   "map": "https://www.google.com/maps/search/?api=1&query=40.7384259%2C-73.4022029",
   "mapLabel": "Directions to the grave",
   "coords": "40.7384259, -73.4022029"
@@ -175,7 +175,7 @@
     "id": "graveside",
     "w": 720,
     "h": 819,
-    "caption": "At St. Charles Cemetery in Farmingdale, Monday, November 23, 2026.",
+    "caption": "At St. Charles / Resurrection Cemeteries in Farmingdale, Monday, November 23, 2026.",
     "alt": "A white and rose-colored casket with a spray of pink and blue flowers on top, wreaths and a cross of flowers arranged in front of it, autumn trees and a blue sky behind."
    },
    {

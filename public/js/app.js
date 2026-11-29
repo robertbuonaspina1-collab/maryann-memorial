@@ -117,11 +117,16 @@
   function reviewTag(item) { return item.status === 'review' ? el('span', { class: 'tag review', text: 'Awaiting family review' }) : null; }
 
   /* ---------------- router ---------------- */
-  var PAGES = ['home', 'her-life', 'her-music', 'her-teaching', 'her-favorites', 'videos', 'piano-recordings', 'through-the-years', 'her-recipe', 'memories', 'husbands-tribute', 'funeral', 'masses', 'family-desk'];
+  var PAGES = ['home', 'her-life', 'her-music', 'her-teaching', 'her-favorites', 'videos', 'piano-recordings', 'through-the-years', 'her-recipe', 'memories', 'husbands-tribute', 'funeral', 'masses', 'family-desk', 'piece'];
+  var SITE_URL = 'https://maryannbuonaspina.com', DOC_TITLE = document.title;
   var ALIAS = { 'share-a-memory': 'memories', 'add-a-mass': 'masses', 'watch-and-listen': 'videos', 'recipe': 'her-recipe', 'eggplant-parmigiana': 'her-recipe', 'recipes': 'her-recipe', 'gingerbread-cookies': 'her-recipe', 'aunt-angel-pumpkin-cake': 'her-recipe' };
   function route() {
     var h = (location.hash || '#home').replace(/^#/, '') || 'home';
     var page = PAGES.indexOf(h) >= 0 ? h : (ALIAS[h] || null), target = null;
+    var pm = /^music\/([a-z0-9-]+)\/?$/.exec(h) || (!location.hash && /\/music\/([a-z0-9-]+)\/?$/.exec(location.pathname));   // one piece: #music/<id>, or /music/<id> on the website
+    if (pm) { page = 'piece'; if (window.__piece && !window.__piece(pm[1])) page = 'her-music'; }
+    else if (page === 'piece') page = 'her-music';
+    if (page !== 'piece') document.title = DOC_TITLE;
     if (!page) { var t = document.getElementById(h); var sec = t && t.closest ? t.closest('.page') : null; if (sec) { page = sec.id; target = t; } else page = 'home'; }
     else if (ALIAS[h]) target = document.getElementById(h);
     PAGES.forEach(function (p) { var s = $(p); if (s) s.classList.toggle('on', p === page); });
@@ -236,7 +241,7 @@
     var L = W.statusLabels || {};
     function key(t) { return String(t).replace(/^[^A-Za-z0-9]+/, '').replace(/^(The|A|An) /, '').toLowerCase(); }
     function pauseOthers(m) { m.addEventListener('play', function () { document.querySelectorAll('video,audio').forEach(function (x) { if (x !== m && !x.paused) x.pause(); }); }); }
-    function card(wk) {
+    function card(wk, solo) {   // solo: the piece's own page
       var recs = (wk.recordings || []).map(function (id) { return TR[id]; }).filter(Boolean), eds = wk.editions || [];
       var tags = [];
       if (L[wk.status]) tags.push(el('span', { class: 'wtag st-' + wk.status, text: L[wk.status] }));
@@ -244,7 +249,7 @@
       if (wk.tracks) tags.push(el('span', { class: 'wtag', text: wk.tracks.length + ' tracks' }));
       if (eds.length) tags.push(el('span', { class: 'wtag sheet', text: 'Sheet music' }));
       if (wk.video) tags.push(el('span', { class: 'wtag', text: 'Video' }));
-      var left = el('div', null, [el('h3', { text: wk.title, id: 'work-' + wk.id }),
+      var left = el('div', null, [solo ? el('h1', { class: 'piece-title', text: wk.title }) : el('h3', { id: 'work-' + wk.id }, [el('a', { class: 'wlink', href: '#music/' + wk.id, text: wk.title })]),
         el('p', { class: 'small muted', style: 'margin:.25rem 0 .5rem', text: [wk.kind, wk.credit, wk.year].filter(Boolean).join(' · ') }),
         el('div', { class: 'wtags' }, tags), wk.description ? el('p', { style: 'margin:.7rem 0 0', text: wk.description }) : null]);
       if (wk.forces) left.appendChild(el('p', { class: 'small', style: 'margin:.4rem 0 0', text: 'For: ' + wk.forces }));
@@ -256,7 +261,7 @@
           var au = el('audio', { controls: true, preload: 'none', src: t.src || ('media/audio/' + t.id + '.mp3'), 'aria-label': wk.title + ', ' + (t.role || 'recording') });
           pauseOthers(au);
           var lab = [t.role || (own ? '' : 'Sung by Maryann'), own ? 'Her voice memos' : r.c.title, t.duration].filter(Boolean).join(' · ');
-          ul.appendChild(el('li', { id: own ? 'track-' + t.id : null }, [el('div', { class: 'small' }, [el('span', { text: lab }),
+          ul.appendChild(el('li', { id: own && !solo ? 'track-' + t.id : null }, [el('div', { class: 'small' }, [el('span', { text: lab }),
             own ? null : el('span', { class: 'muted' }, [document.createTextNode(' · '), el('a', { href: '#track-' + t.id, text: 'in the collection' })])]),
             t.note && t.note.indexOf('see Her Music') < 0 ? el('div', { class: 'small muted', text: t.note }) : null, au,
             t.related_video ? el('div', { class: 'small' }, [el('a', { href: '#video-' + t.related_video, text: t.related_label || 'Watch the video' })]) : null, lyricsFor(t.id)]));
@@ -292,7 +297,8 @@
       var right = el('div', { class: 'scores' });
       var sl = (wk.scores || []).map(function (s) { return { src: s.img, caption: wk.title + ': ' + s.label, alt: 'Score page: ' + wk.title + ', ' + s.label, dateLabel: wk.credit }; });
       sl.forEach(function (s, i) { right.appendChild(el('figure', { class: 'ph' }, [el('button', { type: 'button', 'aria-label': 'Enlarge ' + s.caption, onclick: function () { openLB(sl, i); } }, [el('img', { src: s.src, alt: s.alt, loading: 'lazy' })]), el('figcaption', { text: (wk.scores[i] || {}).label })])); });
-      var box = el('article', { class: 'card work' + (sl.length ? '' : ' noscore') }, [left, sl.length ? right : null]);
+      if (!solo) left.appendChild(el('p', { class: 'small', style: 'margin:.7rem 0 0' }, [el('a', { href: '#music/' + wk.id, text: 'Open this piece on its own page, to share' })]));
+      var box = el('article', { class: 'card work' + (sl.length ? '' : ' noscore') + (solo ? ' solo' : '') }, [left, sl.length ? right : null]);
       box._text = [wk.title, wk.kind, wk.credit, wk.description, wk.forces].concat(recs.map(function (r) { return r.t.title; })).join(' ').toLowerCase();
       return box;
     }
@@ -338,6 +344,31 @@
       count.textContent = shown.length === cards.length ? cards.length + ' pieces' : 'Showing ' + shown.length + ' of ' + cards.length + ' pieces';
       if (!shown.length) list.appendChild(el('p', { class: 'muted', text: 'Nothing matches. Try another word or clear the filters.' }));
     }
+    window.__piece = function (id) {   // the shareable page for one piece
+      var wk = W.works.filter(function (w) { return w.id === id; })[0], host = $('pieceHost');
+      if (!wk || !host) return false;
+      document.title = wk.title + ' · Maryann Buonaspina';
+      if (host._id === id) return true;
+      host._id = id;
+      var url = SITE_URL + '/music/' + wk.id;
+      var copied = el('span', { class: 'small muted', role: 'status' });
+      var share = el('div', { class: 'card piece-share' }, [el('h2', { text: 'Share this piece' }),
+        el('p', { class: 'small muted', style: 'margin:.3rem 0 .6rem', text: 'This page has its own address, so you can send it to a colleague or a friend.' }),
+        el('p', { class: 'piece-url' }, [el('a', { href: url, text: url })]),
+        el('p', { style: 'display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:.6rem 0 0' }, [
+          el('button', { class: 'btn sm', type: 'button', text: 'Copy link', onclick: function () {
+            var ok = function () { copied.textContent = T('Link copied.'); };
+            if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(ok, function () { window.prompt(T('Copy this link:'), url); });
+            else window.prompt(T('Copy this link:'), url);
+          } }),
+          navigator.share ? el('button', { class: 'btn quiet sm', type: 'button', text: 'Share…', onclick: function () { navigator.share({ title: wk.title + ' · Maryann Buonaspina', url: url }).catch(function () {}); } }) : null,
+          copied])]);
+      var more = W.works.filter(function (w) { return w.cat === wk.cat && w.id !== wk.id; }).sort(function (a, b) { return key(a.title).localeCompare(key(b.title)); });
+      var moreBox = more.length ? el('div', { style: 'margin-top:26px' }, [el('h2', { text: (catTitle[wk.cat] || 'More of her music') }), el('hr', { class: 'rule' }),
+        el('ul', { class: 'piece-more' }, more.map(function (w) { return el('li', null, [el('a', { href: '#music/' + w.id, text: w.title })]); }))]) : null;
+      host.replaceChildren(card(wk, true), share, moreBox, el('p', { style: 'margin-top:22px' }, [el('a', { class: 'btn quiet sm', href: '#her-music', text: 'See all of her music' })]));
+      return true;
+    };
     window.__musicReset = function () { q.value = ''; st.q = ''; st.cat = 'all'; st.sheet = false; sheetBox.checked = false; chips.querySelector('.chip').click(); };
     draw();
     (W.seeking || []).forEach(function (s) { $('seeking').appendChild(el('li', { text: s })); });
@@ -891,7 +922,7 @@
     function key(t) { return String(t).replace(/^[^A-Za-z0-9]+/, '').replace(/^(The|A|An) /, '').toLowerCase(); }
     var rows = [];
     ((W && W.works) || []).forEach(function (wk) {
-      var links = [el('a', { href: '#work-' + wk.id, text: T('On Her Music') })];
+      var links = [el('a', { href: '#music/' + wk.id, text: T('On Her Music') })];
       (wk.editions || []).forEach(function (d) { if (d.access === 'free' && d.file) links.push(dlLink(T('Sheet music') + ': ' + d.label, d.file, 'wslink', d.name)); });
       rows.push({ k: key(wk.title), li: el('li', null, [el('span', { class: 't', text: wk.title }), el('div', { class: 'small muted', text: [wk.kind, wk.year].filter(Boolean).join(' · ') }), el('div', { class: 'small', style: 'display:flex;flex-wrap:wrap;gap:4px 12px' }, links)]) });
     });

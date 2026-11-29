@@ -362,3 +362,14 @@ nav.main a{padding:.72rem .5rem;font-size:.94rem}
 .archive.compact .songbook li{padding:.3rem 0}
 @media (max-width:640px){.archead{padding:16px 14px 10px}.archbody{padding:4px 14px 16px;max-height:80vh}}
 .wsgroups{display:grid;align-items:start;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px;max-width:1000px}.wsgroup{border:1px solid rgba(0,0,0,.12);border-radius:10px;padding:.55rem .9rem;background:#fff}.wsgroup summary{cursor:pointer;font-weight:600;color:var(--blue-deep,#1d3557)}.wsgroup .count{margin-left:.5em;font-weight:400;font-size:.85rem;opacity:.7}.wslist{list-style:none;margin:.5rem 0 .2rem;padding:0}.wslist li{margin:.3rem 0}.wslink{font-size:.95rem}
+
+/* one piece on its own page */
+.work h3 .wlink { color: inherit; text-decoration: none; }
+.work h3 .wlink:hover, .work h3 .wlink:focus-visible { text-decoration: underline; }
+.piece-title { margin: 0 0 .2rem; font-size: clamp(1.9rem, 4vw, 2.6rem); }
+.card.work.solo { margin-top: 18px; }
+.piece-share { margin-top: 22px; }
+.piece-share h2 { margin: 0; font-size: 1.35rem; }
+.piece-url { margin: 0; word-break: break-all; font-size: .95rem; }
+.piece-more { columns: 2 16rem; margin: 0; padding-left: 1.2rem; }
+.piece-more li { margin: .2rem 0; break-inside: avoid; }

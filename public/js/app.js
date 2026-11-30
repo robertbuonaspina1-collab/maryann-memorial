@@ -570,6 +570,10 @@
       var W = $('repWhere'); [['', 'Anywhere in her files'], ['c', 'In her concerts and shows'], ['m', 'At Mass'], ['l', 'Her copy is in the teaching library'], ['p', 'In her lesson plan folders']].forEach(function (o) { W.appendChild(el('option', { value: o[0], text: T(o[1]) })); });
       var S = $('repSch'); S.appendChild(el('option', { value: '', text: T('Every school and parish') }));
       Object.keys(schools).filter(function (v) { return v !== 'place not named'; }).sort().forEach(function (v) { S.appendChild(el('option', { value: v, text: T(v) })); });
+      function fillR(id, all, key, order) { var o = {}; R.forEach(function (x) { (x[key] || []).forEach(function (v) { o[v] = (o[v] || 0) + 1; }); });
+        var ks = Object.keys(o); ks.sort(order ? function (a, b) { return order.indexOf(a) - order.indexOf(b); } : function (a, b) { return a.localeCompare(b); });
+        var s = $(id); s.appendChild(el('option', { value: '', text: T(all) })); ks.forEach(function (v) { s.appendChild(el('option', { value: v, text: T(v) + ' (' + o[v] + ')' })); }); }
+      fillR('repVoi', 'Any voicing', 'g'); fillR('repMo', 'Any month', 'mm', ['September', 'October', 'November', 'December', 'January', 'February', 'March', 'April', 'May', 'June', 'July', 'August']); fillR('repTh', 'Any theme or occasion', 'th');
       [['n', 'Most programmed first'], ['t', 'Sort by title'], ['c', 'Sort by composer']].forEach(function (o) { $('repSort').appendChild(el('option', { value: o[0], text: T(o[1]) })); });
       var TAG = { c: 'Concert', m: 'Mass', l: 'Her copy', p: 'Lesson plans', t: 'Musical theatre' };
       function row(label, val) { return val ? el('p', null, [el('strong', { text: T(label) + ': ' }), document.createTextNode(val)]) : null; }
@@ -582,25 +586,26 @@
           if (!d.open || d._done) return; d._done = 1;
           d.appendChild(el('div', { class: 'ld' }, [row('In her concerts and shows', sch(x.cc)), row('At Mass', sch(x.ms)),
             x.l ? row('In her teaching library', T('Her copy is catalogued there; search the Teaching library tab for the title.')) : null,
-            row('In her lesson plan folders', (x.f || []).join('; ')), row('Months she filed it under', (x.mo || []).map(T).join(', '))]));
+            row('In her lesson plan folders', (x.f || []).join('; ')), row('Months she filed it under', (x.mo || []).map(T).join(', ')), row('Voicing', (x.g || []).map(T).join(', ')), row('Themes and occasions', (x.th || []).map(T).join(', '))]));
         });
         return el('li', null, [d]);
       }
       var shown = 60, cur = [];
       function key(v) { return String(v || '').replace(/^["“'(\[¡¿]+/, '').replace(/^(the|a|an) /i, ''); }
       function draw() {
-        var q = $('repQ').value.trim().toLowerCase().split(/\s+/).filter(Boolean), w = $('repWhere').value, s = $('repSch').value, mt = $('repMT').checked, k = $('repSort').value;
-        cur = R.filter(function (x) { return (!w || x.k.indexOf(w) >= 0) && (!s || x._s.indexOf(s) >= 0) && (!mt || x.k.indexOf('t') >= 0) && q.every(function (t) { return x._k.indexOf(t) >= 0; }); });
+        var q = $('repQ').value.trim().toLowerCase().split(/\s+/).filter(Boolean), w = $('repWhere').value, s = $('repSch').value, mt = $('repMT').checked, k = $('repSort').value, gv = $('repVoi').value, mo = $('repMo').value, th = $('repTh').value;
+        var has = function (x, f, v) { return !v || (x[f] || []).indexOf(v) >= 0; };
+        cur = R.filter(function (x) { return (!w || x.k.indexOf(w) >= 0) && (!s || x._s.indexOf(s) >= 0) && (!mt || x.k.indexOf('t') >= 0) && has(x, 'g', gv) && has(x, 'mm', mo) && has(x, 'th', th) && q.every(function (t) { return x._k.indexOf(t) >= 0; }); });
         cur.sort(k === 'n' ? function (a, b) { return b.n - a.n || key(a.t).localeCompare(key(b.t)); } : function (a, b) { var A = key(a[k]), B = key(b[k]); if (!A !== !B) return A ? -1 : 1; return A.localeCompare(B) || key(a.t).localeCompare(key(b.t)); });
         var ol = $('repList'); ol.textContent = ''; cur.slice(0, shown).forEach(function (x) { ol.appendChild(item(x)); });
         $('repCount').textContent = T('Showing {0} of {1} pieces').replace('{0}', Math.min(shown, cur.length)).replace('{1}', cur.length);
         $('repMore').hidden = cur.length <= shown;
       }
-      ['repQ', 'repWhere', 'repSch', 'repSort', 'repMT'].forEach(function (id) { $(id).addEventListener(id === 'repQ' ? 'input' : 'change', function () { shown = 60; draw(); }); });
+      ['repQ', 'repWhere', 'repSch', 'repSort', 'repMT', 'repVoi', 'repMo', 'repTh'].forEach(function (id) { $(id).addEventListener(id === 'repQ' ? 'input' : 'change', function () { shown = 60; draw(); }); });
       $('repMore').addEventListener('click', function () { shown += 120; draw(); });
       $('repCsv').addEventListener('click', function (ev) {
         ev.preventDefault();
-        var cols = [['t', 'Title'], ['c', 'Composer, arranger or source'], ['v', 'Voicing'], ['n', 'Programs'], ['y', 'Years'], ['cc', 'Concerts and shows'], ['ms', 'Masses'], ['l', 'In her teaching library'], ['f', 'Lesson plan folders'], ['mo', 'Months']];
+        var cols = [['t', 'Title'], ['c', 'Composer, arranger or source'], ['v', 'Voicing'], ['n', 'Programs'], ['y', 'Years'], ['cc', 'Concerts and shows'], ['ms', 'Masses'], ['l', 'In her teaching library'], ['f', 'Lesson plan folders'], ['mo', 'Months'], ['g', 'Voicing group'], ['th', 'Themes and occasions']];
         var esc = function (v) { v = Array.isArray(v) ? v.join('; ') : String(v == null ? '' : v); if (/^[=+\-@]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; };
         var csv = '﻿' + cols.map(function (c) { return esc(c[1]); }).join(',') + '\r\n' + cur.map(function (x) { return cols.map(function (c) { return esc(c[0] === 'l' ? (x.l ? 'yes' : '') : x[c[0]]); }).join(','); }).join('\r\n');
         var a = el('a', { href: URL.createObjectURL(new Blob([csv], { type: 'text/csv' })), download: 'maryann-buonaspina-music-she-taught.csv' }); document.body.appendChild(a); a.click(); a.remove();
@@ -670,10 +675,26 @@
       opts('progSch', 'Every school and parish', uniq(E.map(function (e) { return e.s; })).sort().map(function (v) { return [v, v]; }));
       opts('progKind', 'Concerts and Masses', [['c', T('Concerts and shows')], ['m', T('Masses')]]);
       opts('progYr', 'Any year', uniq(E.map(function (e) { return (e.d || '').slice(0, 4); })).sort().map(function (v) { return [v, v]; }));
+      var MONS = ['September', 'October', 'November', 'December', 'January', 'February', 'March', 'April', 'May', 'June', 'July', 'August'];
+      function evTh(e) { var n = e.n || '', m = (e.d || '').slice(5, 7), r = [];
+        if (/christmas|advent|holiday|winter|december/i.test(n) || (e.k === 'c' && m === '12')) r.push('Christmas / Winter');
+        if (/\blent\b|palm sunday|holy thursday|good friday|easter/i.test(n)) r.push('Lent and Easter');
+        if (/spring/i.test(n)) r.push('Spring');
+        if (/veteran|memorial day|patriot|flag day|september 11|america/i.test(n)) r.push('Patriotic');
+        if (/graduat|moving up|last sunday of the choir year|end of (the )?year/i.test(n)) r.push('Graduation / end of year');
+        if (/talent show/i.test(n)) r.push('Talent shows');
+        if (/musical theatre|broadway|musical review|stars of tomorrow/i.test(n) || e.s === 'Musical Theatre Entertainment of L.I.') r.push('Musical theatre');
+        if (/recital/i.test(n)) r.push('Recitals');
+        if (e.k === 'm' && !r.length) r.push('Sunday Masses');
+        return r; }
+      E.forEach(function (e) { e._th = evTh(e); e._mo = /^\d{4}-\d{2}/.test(e.d || '') ? MONS[(+e.d.slice(5, 7) + 3) % 12] : ''; });
+      opts('progMo', 'Any month', MONS.filter(function (m) { return E.some(function (e) { return e._mo === m; }); }).map(function (m) { return [m, T(m)]; }));
+      var THS = {}; E.forEach(function (e) { e._th.forEach(function (t) { THS[t] = 1; }); });
+      opts('progTh', 'Any season or occasion', Object.keys(THS).sort().map(function (t) { return [t, T(t)]; }));
       var shownE = 40;
       function drawE() {
-        var q = $('progQ').value.trim().toLowerCase().split(/\s+/).filter(Boolean), s = $('progSch').value, k = $('progKind').value, y = $('progYr').value;
-        var cur = E.filter(function (e) { return (!s || e.s === s) && (!k || e.k === k) && (!y || (e.d || '').slice(0, 4) === y) && q.every(function (t) { return e._k.indexOf(t) >= 0; }); });
+        var q = $('progQ').value.trim().toLowerCase().split(/\s+/).filter(Boolean), s = $('progSch').value, k = $('progKind').value, y = $('progYr').value, mo = $('progMo').value, th = $('progTh').value;
+        var cur = E.filter(function (e) { return (!s || e.s === s) && (!k || e.k === k) && (!y || (e.d || '').slice(0, 4) === y) && (!mo || e._mo === mo) && (!th || e._th.indexOf(th) >= 0) && q.every(function (t) { return e._k.indexOf(t) >= 0; }); });
         var ol = $('progList'); ol.textContent = '';
         cur.slice(0, shownE).forEach(function (e) {
           var np = e.g.reduce(function (n, g) { return n + g.p.length; }, 0);
@@ -683,7 +704,7 @@
         });
         $('progCount').textContent = T('Showing {0} of {1} programs').replace('{0}', Math.min(shownE, cur.length)).replace('{1}', cur.length); $('progMore').hidden = cur.length <= shownE;
       }
-      ['progQ', 'progSch', 'progKind', 'progYr'].forEach(function (id) { $(id).addEventListener(id === 'progQ' ? 'input' : 'change', function () { shownE = 40; drawE(); }); });
+      ['progQ', 'progSch', 'progKind', 'progYr', 'progMo', 'progTh'].forEach(function (id) { $(id).addEventListener(id === 'progQ' ? 'input' : 'change', function () { shownE = 40; drawE(); }); });
       $('progMore').addEventListener('click', function () { shownE += 80; drawE(); }); drawE();
       [['topC', D.top.c], ['topM', D.top.m]].forEach(function (p) { p[1].forEach(function (t) { $(p[0]).appendChild(el('li', null, [document.createTextNode(t.t + ' '), el('span', { class: 'n', text: '· ' + T('{0} programs').replace('{0}', t.n) + (t.y ? ', ' + t.y : '') })])); }); });
       var S = D.songs; S.forEach(function (x) { x._k = (x.t + ' ' + (x.f || []).join(' ')).toLowerCase(); });

@@ -389,3 +389,6 @@ nav.main a{padding:.72rem .5rem;font-size:.94rem}
 .bio .side figure{max-width:none}
 .wrecs audio{max-width:none}
 @media (max-width:900px){.bio section{grid-template-columns:1fr}}
+.eulogy h3{font-style:italic;margin:.2rem 0 .8rem}
+.eulogy details{margin-top:.4rem}
+.eulogy details summary{cursor:pointer;font-weight:600;margin:.2rem 0 .8rem}

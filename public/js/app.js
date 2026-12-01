@@ -774,6 +774,12 @@
     $('programNote').textContent = f.programNote + (f.musicNote ? ' ' + f.musicNote : '');
     f.recollections.forEach(function (r) { $('funRecs').appendChild(el('p', { text: r })); });
     if (f.homilyLink) $('funRecs').appendChild(el('p', { class: 'small' }, [el('a', { href: f.homilyLink.url, target: '_blank', rel: 'noopener', text: f.homilyLink.label })]));
+    if (f.eulogy) {
+      var eu = f.eulogy, box = $('funEulogy'); $('funEulogyWrap').hidden = false; $('funEulogyNote').textContent = T(eu.note);
+      if (eu.subtitle) box.appendChild(el('h3', { text: eu.subtitle }));
+      eu.paragraphs.slice(0, 4).forEach(function (p) { box.appendChild(el('p', { text: p })); });
+      if (eu.paragraphs.length > 4) box.appendChild(el('details', null, [el('summary', { text: eu.more })].concat(eu.paragraphs.slice(4).map(function (p) { return el('p', { text: p }); }))));
+    }
     $('obitLink').appendChild(el('a', { href: f.obituary.url, target: '_blank', rel: 'noopener', text: f.obituary.label }));
     if (f.livestream) {
       var ls = $('funStream'); ls.hidden = false;
@@ -798,6 +804,8 @@
       $('funPrep').appendChild(el('ul', { class: 'preplist' }, f.music.prep.map(function (t) { return el('li', { text: t }); })));
       if (f.music.prepNote) $('funPrep').appendChild(el('p', { class: 'small muted', text: f.music.prepNote }));
     }
+    var wk = f.wakeClip && DATA.videos.filter(function (x) { return x.id === f.wakeClip && showReview(x); })[0];
+    if (wk) { $('funClipWrap').hidden = false; $('funClip').appendChild(videoCard(wk, true)); }
     if (f.clip && showReview(f.clip)) { $('funClipWrap').hidden = false; $('funClip').appendChild(videoCard(f.clip)); }
     var fp = f.photos;
     if (fp && fp.items && fp.items.length) {

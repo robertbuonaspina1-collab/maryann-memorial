@@ -60,6 +60,42 @@
    "note": ""
   },
   {
+   "church": "St. Elizabeth of Hungary Church",
+   "address": "175 Wolf Hill Road, Melville, NY 11747",
+   "tz": "America/New_York",
+   "map": "https://www.google.com/maps/search/?api=1&query=St.+Elizabeth+of+Hungary+Church+175+Wolf+Hill+Road+Melville+NY+11747",
+   "intention": "For the repose of the soul of Maryann Buonaspina",
+   "status": "confirmed",
+   "note": "All of the parish's Masses that weekend are offered for Maryann. Times are from the parish's posted schedule.",
+   "id": "mass-2027-01-16-st-elizabeth-1700",
+   "date": "2027-01-16",
+   "time": "17:00"
+  },
+  {
+   "church": "St. Elizabeth of Hungary Church",
+   "address": "175 Wolf Hill Road, Melville, NY 11747",
+   "tz": "America/New_York",
+   "map": "https://www.google.com/maps/search/?api=1&query=St.+Elizabeth+of+Hungary+Church+175+Wolf+Hill+Road+Melville+NY+11747",
+   "intention": "For the repose of the soul of Maryann Buonaspina",
+   "status": "confirmed",
+   "note": "All of the parish's Masses that weekend are offered for Maryann. Times are from the parish's posted schedule.",
+   "id": "mass-2027-01-17-st-elizabeth-0900",
+   "date": "2027-01-17",
+   "time": "09:00"
+  },
+  {
+   "church": "St. Elizabeth of Hungary Church",
+   "address": "175 Wolf Hill Road, Melville, NY 11747",
+   "tz": "America/New_York",
+   "map": "https://www.google.com/maps/search/?api=1&query=St.+Elizabeth+of+Hungary+Church+175+Wolf+Hill+Road+Melville+NY+11747",
+   "intention": "For the repose of the soul of Maryann Buonaspina",
+   "status": "confirmed",
+   "note": "All of the parish's Masses that weekend are offered for Maryann. Times are from the parish's posted schedule.",
+   "id": "mass-2027-01-17-st-elizabeth-1130",
+   "date": "2027-01-17",
+   "time": "11:30"
+  },
+  {
    "church": "Our Lady of Lourdes Church",
    "address": "455 Hunter Avenue, West Islip, NY 11795",
    "tz": "America/New_York",

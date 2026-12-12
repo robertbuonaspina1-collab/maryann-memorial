@@ -3773,10 +3773,10 @@
   "precision": "circa",
   "year": 2000,
   "decade": "2000s",
-  "caption": "Cheek to cheek, around 2000.",
-  "alt": "Maryann smiling cheek to cheek with a bearded man in glasses, a floral wreath behind them.",
+  "caption": "Cheek to cheek with Anthony, around 2000.",
+  "alt": "Maryann smiling cheek to cheek with Anthony, who has a beard and glasses, a floral wreath behind them.",
   "tags": [
-   "portrait",
+   "couple",
    "later"
   ],
   "w": 1288,
@@ -3802,5 +3802,24 @@
   "status": "published",
   "src": "/files/dad4fbcad17a06ea91e60539bb830505.jpg",
   "thumb": "/files/dad4fbcad17a06ea91e60539bb830505.jpg"
+ },
+ {
+  "id": "at-the-piano-with-a-young-boy-1999",
+  "date": "1999",
+  "precision": "circa",
+  "year": 1999,
+  "decade": "1990s",
+  "caption": "At the piano with a young boy, around 1999.",
+  "alt": "Maryann at an upright piano in the dining room, playing beside a young boy who grins at the camera.",
+  "tags": [
+   "piano",
+   "family",
+   "later"
+  ],
+  "w": 866,
+  "h": 579,
+  "status": "published",
+  "src": "/files/66147fd52a0d8861c99eec0af8d8bfbc.jpg",
+  "thumb": "/files/66147fd52a0d8861c99eec0af8d8bfbc.jpg"
  }
 ]

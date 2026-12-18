@@ -44,7 +44,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:mass-2026-11-21-rome@maryann-buonaspina-memorial
-DTSTAMP:20261218T044150Z
+DTSTAMP:20261218T044617Z
 DTSTART;TZID=Europe/Rome:20261121T160000
 SUMMARY:Memorial Mass for Maryann Buonaspina
 LOCATION:Chapel of the Sacred Heart of Jesus\, Casa Santa Maria\, Rome\, 
@@ -55,7 +55,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:mass-2026-12-05-oll@maryann-buonaspina-memorial
-DTSTAMP:20261218T044150Z
+DTSTAMP:20261218T044617Z
 DTSTART;TZID=America/New_York:20261205T083000
 SUMMARY:Memorial Mass for Maryann Buonaspina
 LOCATION:Our Lady of Lourdes Church\, 455 Hunter Avenue\, West Islip\, NY
@@ -66,7 +66,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:mass-2026-12-12-oll@maryann-buonaspina-memorial
-DTSTAMP:20261218T044150Z
+DTSTAMP:20261218T044617Z
 DTSTART;TZID=America/New_York:20261212T083000
 SUMMARY:Memorial Mass for Maryann Buonaspina
 LOCATION:Our Lady of Lourdes Church\, 455 Hunter Avenue\, West Islip\, NY
@@ -77,7 +77,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:mass-2027-01-03-oll-0800@maryann-buonaspina-memorial
-DTSTAMP:20261218T044150Z
+DTSTAMP:20261218T044617Z
 DTSTART;TZID=America/New_York:20270103T080000
 SUMMARY:Memorial Mass for Maryann Buonaspina
 LOCATION:Our Lady of Lourdes Church\, 455 Hunter Avenue\, West Islip\, NY
@@ -88,7 +88,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:mass-2027-01-03-oll@maryann-buonaspina-memorial
-DTSTAMP:20261218T044150Z
+DTSTAMP:20261218T044617Z
 DTSTART;TZID=America/New_York:20270103T180000
 SUMMARY:Memorial Mass for Maryann Buonaspina
 LOCATION:Our Lady of Lourdes Church\, 455 Hunter Avenue\, West Islip\, NY
@@ -99,7 +99,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:mass-2027-01-16-st-elizabeth-1700@maryann-buonaspina-memorial
-DTSTAMP:20261218T044150Z
+DTSTAMP:20261218T044617Z
 DTSTART;TZID=America/New_York:20270116T170000
 SUMMARY:Memorial Mass for Maryann Buonaspina
 LOCATION:St. Elizabeth of Hungary Church\, 175 Wolf Hill Road\, Melville\
@@ -112,7 +112,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:mass-2027-01-17-st-elizabeth-0900@maryann-buonaspina-memorial
-DTSTAMP:20261218T044150Z
+DTSTAMP:20261218T044617Z
 DTSTART;TZID=America/New_York:20270117T090000
 SUMMARY:Memorial Mass for Maryann Buonaspina
 LOCATION:St. Elizabeth of Hungary Church\, 175 Wolf Hill Road\, Melville\
@@ -125,7 +125,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:mass-2027-01-17-st-elizabeth-1130@maryann-buonaspina-memorial
-DTSTAMP:20261218T044150Z
+DTSTAMP:20261218T044617Z
 DTSTART;TZID=America/New_York:20270117T113000
 SUMMARY:Memorial Mass for Maryann Buonaspina
 LOCATION:St. Elizabeth of Hungary Church\, 175 Wolf Hill Road\, Melville\
@@ -138,7 +138,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:mass-2027-01-30-sspj@maryann-buonaspina-memorial
-DTSTAMP:20261218T044150Z
+DTSTAMP:20261218T044617Z
 DTSTART;TZID=America/New_York:20270130T091500
 SUMMARY:Memorial Mass for Maryann Buonaspina
 LOCATION:Saints Philip and James Church\, 1 Carow Place\, St. James\, NY 
@@ -149,7 +149,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:mass-2027-01-31-oll@maryann-buonaspina-memorial
-DTSTAMP:20261218T044150Z
+DTSTAMP:20261218T044617Z
 DTSTART;TZID=America/New_York:20270131T123000
 SUMMARY:Memorial Mass for Maryann Buonaspina
 LOCATION:Our Lady of Lourdes Church\, 455 Hunter Avenue\, West Islip\, NY
@@ -160,7 +160,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:mass-2027-02-14-oll@maryann-buonaspina-memorial
-DTSTAMP:20261218T044150Z
+DTSTAMP:20261218T044617Z
 DTSTART;TZID=America/New_York:20270214T123000
 SUMMARY:Memorial Mass for Maryann Buonaspina
 LOCATION:Our Lady of Lourdes Church\, 455 Hunter Avenue\, West Islip\, NY
@@ -171,7 +171,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:mass-2027-03-21-oll@maryann-buonaspina-memorial
-DTSTAMP:20261218T044150Z
+DTSTAMP:20261218T044617Z
 DTSTART;TZID=America/New_York:20270321T110000
 SUMMARY:Memorial Mass for Maryann Buonaspina
 LOCATION:Our Lady of Lourdes Church\, 455 Hunter Avenue\, West Islip\, NY
@@ -182,7 +182,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:mass-2027-05-22-sspj@maryann-buonaspina-memorial
-DTSTAMP:20261218T044150Z
+DTSTAMP:20261218T044617Z
 DTSTART;TZID=America/New_York:20270522T091500
 SUMMARY:Memorial Mass for Maryann Buonaspina
 LOCATION:Saints Philip and James Church\, 1 Carow Place\, St. James\, NY 
@@ -193,7 +193,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:mass-2027-09-26-oll@maryann-buonaspina-memorial
-DTSTAMP:20261218T044150Z
+DTSTAMP:20261218T044617Z
 DTSTART;TZID=America/New_York:20270926T093000
 SUMMARY:Memorial Mass for Maryann Buonaspina
 LOCATION:Our Lady of Lourdes Church\, 455 Hunter Avenue\, West Islip\, NY
@@ -204,7 +204,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:mass-2027-11-18-st-francis-greenlawn@maryann-buonaspina-memorial
-DTSTAMP:20261218T044150Z
+DTSTAMP:20261218T044617Z
 DTSTART;TZID=America/New_York:20271118T083000
 SUMMARY:Memorial Mass for Maryann Buonaspina
 LOCATION:St. Francis of Assisi Church\, 29 Clay Pitts Road\, Greenlawn\, 
@@ -216,7 +216,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:series-2026-12-01@maryann-buonaspina-memorial
-DTSTAMP:20261218T044150Z
+DTSTAMP:20261218T044617Z
 DTSTART;VALUE=DATE:20261201
 DTEND;VALUE=DATE:20261231
 SUMMARY:Gregorian Masses for Maryann Buonaspina (prayer series)
@@ -226,7 +226,7 @@ TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
 UID:series-2027-03-01@maryann-buonaspina-memorial
-DTSTAMP:20261218T044150Z
+DTSTAMP:20261218T044617Z
 DTSTART;VALUE=DATE:20270301
 DTEND;VALUE=DATE:20270331
 SUMMARY:Gregorian Masses for Maryann Buonaspina (prayer series)

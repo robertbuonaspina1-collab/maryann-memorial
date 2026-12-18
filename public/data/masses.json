@@ -178,6 +178,18 @@
    "id": "mass-2027-11-18-st-francis-greenlawn",
    "date": "2027-11-18",
    "time": "08:30"
+  },
+  {
+   "church": "Our Lady of Lourdes Church",
+   "address": "455 Hunter Avenue, West Islip, NY 11795",
+   "tz": "America/New_York",
+   "map": "https://www.google.com/maps/search/?api=1&query=Our+Lady+of+Lourdes+Church+455+Hunter+Avenue+West+Islip+NY+11795",
+   "id": "mass-2027-04-25-oll",
+   "date": "2027-04-25",
+   "time": "11:00",
+   "intention": "For the repose of the soul of Maryann Buonaspina",
+   "status": "confirmed",
+   "note": ""
   }
  ],
  "remembrances": [

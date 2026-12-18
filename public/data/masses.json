@@ -166,6 +166,18 @@
    "id": "mass-2027-05-22-sspj",
    "date": "2027-05-22",
    "time": "09:15"
+  },
+  {
+   "church": "St. Francis of Assisi Church",
+   "address": "29 Clay Pitts Road, Greenlawn, NY 11740",
+   "tz": "America/New_York",
+   "map": "https://www.google.com/maps/search/?api=1&query=St.+Francis+of+Assisi+Church+29+Clay+Pitts+Road+Greenlawn+NY+11740",
+   "intention": "For the repose of the soul of Maryann Buonaspina",
+   "status": "confirmed",
+   "note": "The first anniversary of Maryann's passing.",
+   "id": "mass-2027-11-18-st-francis-greenlawn",
+   "date": "2027-11-18",
+   "time": "08:30"
   }
  ],
  "remembrances": [

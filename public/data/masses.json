@@ -142,6 +142,30 @@
    "intention": "For the repose of the soul of Maryann Buonaspina",
    "status": "confirmed",
    "note": ""
+  },
+  {
+   "church": "Saints Philip and James Church",
+   "address": "1 Carow Place, St. James, NY 11780",
+   "tz": "America/New_York",
+   "map": "https://www.google.com/maps/search/?api=1&query=Saints+Philip+and+James+Church+1+Carow+Place+St.+James+NY+11780",
+   "intention": "For the repose of the soul of Maryann Buonaspina",
+   "status": "confirmed",
+   "note": "",
+   "id": "mass-2027-01-30-sspj",
+   "date": "2027-01-30",
+   "time": "09:15"
+  },
+  {
+   "church": "Saints Philip and James Church",
+   "address": "1 Carow Place, St. James, NY 11780",
+   "tz": "America/New_York",
+   "map": "https://www.google.com/maps/search/?api=1&query=Saints+Philip+and+James+Church+1+Carow+Place+St.+James+NY+11780",
+   "intention": "For the repose of the soul of Maryann Buonaspina",
+   "status": "confirmed",
+   "note": "",
+   "id": "mass-2027-05-22-sspj",
+   "date": "2027-05-22",
+   "time": "09:15"
   }
  ],
  "remembrances": [

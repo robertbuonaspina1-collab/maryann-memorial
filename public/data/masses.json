@@ -146,6 +146,11 @@
  ],
  "remembrances": [
   {
+   "title": "A series of Gregorian Masses",
+   "dates": "Beginning December 1, 2026",
+   "text": "A series of Gregorian Masses is offered for Maryann through the Capuchin Franciscans, beginning December 1, 2026. Gregorian Masses are thirty Masses offered on thirty consecutive days. This is a spiritual remembrance; no place or time for attending has been given."
+  },
+  {
    "title": "Sixty Gregorian Masses",
    "dates": "March 1–30, 2027",
    "text": "Two sets of thirty consecutive daily Gregorian Masses, sixty Masses in all, will be offered for Maryann over the same thirty days in March, one set through the Marians of the Immaculate Conception. These are a spiritual remembrance; no place or time for attending has been given."
@@ -157,6 +162,11 @@
   }
  ],
  "series": [
+  {
+   "from": "2026-12-01",
+   "to": "2026-12-30",
+   "label": "Gregorian Masses"
+  },
   {
    "from": "2027-03-01",
    "to": "2027-03-30",
